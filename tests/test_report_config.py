@@ -398,6 +398,7 @@ class ResourceReportConfigTests(TestCase):
             badge_node="name_content",
             single_line=True,
             hide_field_labels=False,
+            page_size=5,
         )
         ReportConfig(graph=self.graph, config=config).full_clean()
 
@@ -411,6 +412,11 @@ class ResourceReportConfigTests(TestCase):
             {"primary_node": ["type"]},
             {"primary_node": "type", "badge_node": "type"},
             {"displayMode": "cards"},
+            {"page_size": 0},
+            {"page_size": "10"},
+            {"page_size": True},
+            {"page_size": 2.5},
+            {"nodegroup_alias": "description", "page_size": 5},
         ):
             with self.subTest(options=options):
                 config = curated_config()

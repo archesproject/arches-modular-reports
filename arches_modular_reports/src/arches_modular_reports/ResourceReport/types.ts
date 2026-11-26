@@ -74,6 +74,7 @@ export interface ReportFolioConfig extends FolioConfig {
     badge_node?: string;
     single_line?: boolean;
     hide_field_labels?: boolean;
+    page_size?: number;
 }
 
 export interface MapFolioConfig extends FolioConfig {
