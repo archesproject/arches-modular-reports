@@ -38,6 +38,7 @@ import { EMPTY_VALUE } from "@/arches_modular_reports/ResourceReport/constants.t
 import type { Component } from "vue";
 import type { DOMWrapper, VueWrapper } from "@vue/test-utils";
 import type {
+    AliasedTileData,
     CardXNodeXWidgetData,
     NodegroupWidgetConfig,
 } from "@/arches_vue_components/types.ts";
@@ -946,5 +947,112 @@ describe("ResourceReport", () => {
                 cards: [{ name: "Current Owner", isRequired: true }],
             },
         ]);
+    });
+
+    it("lays out folio cards from the folio's display settings", async () => {
+        function identifierTile(
+            tileid: string,
+            values: Record<string, string>,
+        ): AliasedTileData {
+            return {
+                aliased_data: Object.fromEntries(
+                    Object.entries(values).map(([nodeAlias, value]) => [
+                        nodeAlias,
+                        {
+                            display_value: value,
+                            node_value: value,
+                            details: [],
+                        },
+                    ]),
+                ),
+                nodegroup: "identifiers-nodegroup",
+                parenttile: null,
+                provisionaledits: null,
+                resourceinstance: "resource-id",
+                sortorder: 0,
+                tileid,
+            };
+        }
+
+        NODEGROUP_WIDGET_CONFIGS.identifiers = {
+            parent_nodegroup_alias: null,
+            cardinality: "n",
+            is_writable: true,
+            card: {
+                ...OWNER_WIDGET.card,
+                name: "Identifiers",
+                cardid: "identifiers-card",
+                nodegroup_id: "identifiers-nodegroup",
+            },
+            card_x_node_x_widgets: [
+                makeWidget("identifier_type", "Type"),
+                makeWidget("identifier_content", "Identifier"),
+                makeWidget("identifier_language", "Language"),
+            ],
+        };
+        vi.mocked(fetchResource).mockResolvedValue({
+            ...RESOURCE,
+            aliased_data: {
+                ...RESOURCE.aliased_data,
+                identifiers: [
+                    identifierTile("accession", {
+                        identifier_type: "Accession number",
+                        identifier_content: "RS-0042",
+                        identifier_language: "English",
+                    }),
+                    identifierTile("catalogue", {
+                        identifier_type: "",
+                        identifier_content: "C-17",
+                        identifier_language: "",
+                    }),
+                ],
+            },
+        });
+        try {
+            const wrapper = mountReport({
+                components: [
+                    reportNode("ReportFolio", {
+                        nodegroup_alias: "identifiers",
+                        primary_node: "identifier_content",
+                        badge_node: "identifier_language",
+                        single_line: true,
+                        hide_field_labels: true,
+                    }),
+                ],
+            });
+            await flushPromises();
+
+            const [accession, catalogue] = wrapper.findAll(
+                ".report-folio-fields-single-line",
+            );
+            expect(
+                accession
+                    .findAll(".report-folio-chip")
+                    .map(
+                        (chip) =>
+                            chip
+                                .findComponent({ name: "GenericWidget" })
+                                .props("nodeAlias") as string,
+                    ),
+            ).toEqual(["identifier_content", "identifier_type"]);
+            expect(
+                accession
+                    .find(".report-folio-badge")
+                    .findComponent({ name: "GenericWidget" })
+                    .props("nodeAlias"),
+            ).toBe("identifier_language");
+            expect(accession.findAll(".report-folio-field-label")).toHaveLength(
+                0,
+            );
+            expect(
+                accession
+                    .findAll(".report-folio-sr-only")
+                    .map((label) => label.text()),
+            ).toEqual(["Identifier", "Type", "Language"]);
+            expect(catalogue.find(".report-folio-badge").exists()).toBe(false);
+            expect(catalogue.text()).toContain("No value recorded.");
+        } finally {
+            delete NODEGROUP_WIDGET_CONFIGS.identifiers;
+        }
     });
 });

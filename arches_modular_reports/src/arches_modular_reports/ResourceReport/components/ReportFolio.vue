@@ -15,11 +15,11 @@ import { childNodegroupAliases } from "@/arches_modular_reports/ResourceReport/u
 import type { AliasedTileData } from "@/arches_vue_components/types.ts";
 import type {
     ComponentNode,
-    FolioConfig,
+    ReportFolioConfig,
 } from "@/arches_modular_reports/ResourceReport/types.ts";
 
 const { component, parentTile = null } = defineProps<{
-    component: ComponentNode<FolioConfig>;
+    component: ComponentNode<ReportFolioConfig>;
     parentTile?: AliasedTileData | null;
 }>();
 

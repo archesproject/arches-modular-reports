@@ -342,6 +342,7 @@ function warnAboutPendingChanges(event: BeforeUnloadEvent): void {
         var(--p-surface-200)
     );
     --resource-report-bar-block-size: 4rem;
+    --resource-report-folio-field-gap: 0.3rem;
     --map-header-expand-button-pressed-background: var(
         --resource-report-drawer-trigger-open-background
     );

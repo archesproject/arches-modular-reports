@@ -18,6 +18,18 @@ RESOURCE_REPORT_COMPONENT = "arches_modular_reports/ResourceReport/ResourceRepor
 RESOURCE_INSTANCE_DATATYPES = ["resource-instance", "resource-instance-list"]
 REPORT_COMPONENTS_PATH = "arches_modular_reports/ResourceReport/components"
 COMPONENT_NODE_KEYS = {"component", "config"}
+REPORT_FOLIO_COMPONENT = f"{REPORT_COMPONENTS_PATH}/ReportFolio"
+REPORT_FOLIO_KEYS = {
+    "nodegroup_alias",
+    "display_mode",
+    "primary_node",
+    "badge_node",
+    "single_line",
+    "hide_field_labels",
+}
+FOLIO_DISPLAY_MODES = {"cards"}
+FOLIO_FIELD_KEYS = ["primary_node", "badge_node"]
+FOLIO_SWITCH_KEYS = ["single_line", "hide_field_labels"]
 
 
 def extract_substrings(template_string):
@@ -379,9 +391,11 @@ def validate_report_config_tree(value, report_graph, refers_to_report_graph=True
         return
     if "component" in value:
         validate_component_node(value)
+        validate_report_folio_keys(value)
     refers_to_report_graph = refers_to_report_graph and "graph_slug" not in value
     if refers_to_report_graph:
         validate_report_graph_references(value, report_graph)
+        validate_folio_display_options(value, report_graph)
     validate_other_graph_references(value)
     validate_aside_size(value)
     for child_value in value.values():
@@ -412,6 +426,54 @@ def validate_report_graph_references(entry, report_graph):
         node = report_graph.nodes_by_alias.get(node_alias)
         if node is None or node.datatype == "semantic":
             raise ValidationError(f"Must name a node that holds a value: {node_alias}")
+
+
+def validate_report_folio_keys(component_node):
+    if component_node["component"] != REPORT_FOLIO_COMPONENT:
+        return
+    unknown_keys = sorted(set(component_node["config"]) - REPORT_FOLIO_KEYS)
+    if unknown_keys:
+        raise ValidationError(
+            f"Unknown ReportFolio settings: {', '.join(unknown_keys)} "
+            f"(allowed: {', '.join(sorted(REPORT_FOLIO_KEYS))})"
+        )
+
+
+def validate_folio_display_options(entry, report_graph):
+    display_mode = entry.get("display_mode")
+    if display_mode is not None and display_mode not in FOLIO_DISPLAY_MODES:
+        raise ValidationError(
+            f"Unknown display_mode: {display_mode} "
+            f"(allowed: {', '.join(sorted(FOLIO_DISPLAY_MODES))})"
+        )
+    for key in FOLIO_SWITCH_KEYS:
+        if key in entry and not isinstance(entry[key], bool):
+            raise ValidationError(f"{key} is not true or false: {entry[key]}")
+    field_keys = [key for key in FOLIO_FIELD_KEYS if key in entry]
+    if not field_keys:
+        return
+    require_keys(entry, ["nodegroup_alias"], "A folio that names its fields")
+    nodegroup_id = report_graph.nodes_by_alias[entry["nodegroup_alias"]].nodegroup_id
+    for key in field_keys:
+        node_alias = entry[key]
+        node = (
+            report_graph.nodes_by_alias.get(node_alias)
+            if isinstance(node_alias, str)
+            else None
+        )
+        if (
+            node is None
+            or node.datatype == "semantic"
+            or node.nodegroup_id != nodegroup_id
+        ):
+            raise ValidationError(
+                f"{key} must name a node in {entry['nodegroup_alias']} "
+                f"that holds a value: {node_alias}"
+            )
+    if len(field_keys) == 2 and entry["primary_node"] == entry["badge_node"]:
+        raise ValidationError(
+            f"primary_node and badge_node must differ: {entry['primary_node']}"
+        )
 
 
 def validate_aside_size(entry):

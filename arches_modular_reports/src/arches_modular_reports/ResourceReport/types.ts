@@ -68,6 +68,14 @@ export interface FolioConfig {
     nodegroup_alias?: string;
 }
 
+export interface ReportFolioConfig extends FolioConfig {
+    display_mode?: "cards";
+    primary_node?: string;
+    badge_node?: string;
+    single_line?: boolean;
+    hide_field_labels?: boolean;
+}
+
 export interface MapFolioConfig extends FolioConfig {
     node_alias?: string;
 }

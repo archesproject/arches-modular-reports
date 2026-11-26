@@ -210,7 +210,12 @@ A tab or drawer panel with `"requires_edit": true` is hidden from people who can
 
 -   `ReportHeader`: the resource name, lifecycle state and transitions, and JSON-LD, JSON and CSV exports. `summary` lists nodes shown under the name, each `{"node_alias": ..., "label": ...}`.
 -   `KeyDataSummary`: `summary` in the same form. Clicking a label jumps to its folio, switching tabs if needed.
--   `ReportFolio`: `nodegroup_alias`. One card per entry, with child nodegroups inside it.
+-   `ReportFolio`: `nodegroup_alias`. One card per entry, with child nodegroups inside it. Optional settings, each naming a node in the nodegroup by alias:
+    -   `display_mode`: `"cards"`, the default and only layout so far.
+    -   `primary_node`: shown first.
+    -   `badge_node`: shown as a pill beside the first field (or at the end of a `single_line` row) instead of as a field of its own.
+    -   `single_line`: `true` puts an entry's fields on one line.
+    -   `hide_field_labels`: `true` shows values without their labels. Screen readers still announce the labels.
 -   `FieldFolio`: `nodegroup_alias`. One row: label, value and its Edit, Delete or Add.
 -   `MapFolio`: `nodegroup_alias` and `node_alias`, the geometry node. The map first, then the entry's other fields and child nodegroups, with a pager when there are several entries.
 -   `EditorPanel/EditorPanel`: the edit form. It covers the area it's placed in while an entry is being edited. Edit, Add and Delete only appear when the report has one.
