@@ -167,7 +167,7 @@ function undoDelete(): void {
                 v-if="!liveTile"
                 class="editor-panel-empty"
             >
-                {{ $gettext("No data to edit.") }}
+                {{ $gettext("Select a data theme to edit.") }}
             </p>
             <article
                 v-else
