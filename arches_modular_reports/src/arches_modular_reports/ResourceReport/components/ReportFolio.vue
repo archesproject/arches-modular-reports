@@ -339,6 +339,7 @@ async function loadMoreEntries(): Promise<void> {
                     </span>
                     <Button
                         v-if="hasMore"
+                        class="report-folio-load-more"
                         variant="outlined"
                         size="small"
                         :label="$gettext('Load more')"
@@ -467,6 +468,7 @@ async function loadMoreEntries(): Promise<void> {
 
 .report-folio-filter :deep(.p-inputtext) {
     inline-size: 100%;
+    border-radius: 0.2rem;
 }
 
 .report-folio-filter-clear {
@@ -492,6 +494,11 @@ async function loadMoreEntries(): Promise<void> {
     gap: 0.8rem;
     color: var(--p-text-muted-color);
     font-size: 1.2rem;
+    padding-block-end: 0.5rem;
+}
+
+.report-folio-load-more {
+    border-radius: 0.2rem;
 }
 
 .report-folio-pager > span:focus-visible {

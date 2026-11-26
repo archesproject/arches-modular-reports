@@ -315,7 +315,7 @@ function hasBadge(tile: AliasedTileData): boolean {
 
 .report-folio-tile-actions {
     margin-block-start: 0.4rem;
-    padding-block-end: 1.5rem;
+    padding-block-end: 1.0rem;
 }
 
 .report-folio-children {
