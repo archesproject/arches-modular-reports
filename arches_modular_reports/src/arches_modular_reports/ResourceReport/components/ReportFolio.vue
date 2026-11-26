@@ -5,14 +5,12 @@ import { useGettext } from "vue3-gettext";
 import Badge from "openvue/badge";
 import Button from "openvue/button";
 import Message from "openvue/message";
-import Tag from "openvue/tag";
 
-import NodeValue from "@/arches_modular_reports/ResourceReport/components/NodeValue.vue";
+import FolioCards from "@/arches_modular_reports/ResourceReport/components/FolioCards.vue";
+import FolioEntryActions from "@/arches_modular_reports/ResourceReport/components/FolioEntryActions.vue";
 
 import { useFolio } from "@/arches_modular_reports/ResourceReport/composables/useFolio.ts";
 import { childNodegroupAliases } from "@/arches_modular_reports/ResourceReport/utils/graph-nodes.ts";
-import { nodeHasData } from "@/arches_modular_reports/ResourceReport/utils/localized-text.ts";
-import { aliasedNodeDataOf } from "@/arches_modular_reports/ResourceReport/utils/tiles.ts";
 
 import type { AliasedTileData } from "@/arches_vue_components/types.ts";
 import type {
@@ -39,7 +37,6 @@ const {
     isFlashed,
     isEditableTile,
     isMarkedForDeletion,
-    isPendingDelete,
     tileLabel,
     addTile,
     editTile,
@@ -52,12 +49,6 @@ const {
 );
 
 const isOpen = ref(tiles.value.length > 0);
-
-const visibleWidgets = computed(() =>
-    nodegroupWidgetConfig.value.card_x_node_x_widgets.filter(
-        (widget) => widget.visible,
-    ),
-);
 
 const childFolioNodes = computed(() =>
     childNodegroupAliases(
@@ -109,21 +100,6 @@ const toggleIcon = computed(() => {
     }
     return "pi pi-chevron-right";
 });
-
-const tileClass = computed(() => {
-    if (isNested.value) {
-        return "report-folio-entry";
-    }
-    return "report-folio-tile";
-});
-
-function hasValue(tile: AliasedTileData, nodeAlias: string): boolean {
-    return nodeHasData(
-        nodeAlias,
-        aliasedNodeDataOf(tile, nodeAlias),
-        reportData.value.nodeTextContext,
-    );
-}
 
 function toggleOpen(): void {
     isOpen.value = !isOpen.value;
@@ -196,64 +172,16 @@ function toggleOpen(): void {
                         :disabled="reportData.changeSet.isBusy.value"
                         @click="addTile"
                     />
-                    <template
-                        v-if="singleTile !== null && isEditableTile(singleTile)"
-                    >
-                        <Button
-                            variant="link"
-                            size="small"
-                            :label="$gettext('Edit')"
-                            :aria-label="
-                                $gettext(
-                                    'Edit %{entry}',
-                                    { entry: tileLabel(singleTile) },
-                                    true,
-                                )
-                            "
-                            @click="editTile(singleTile.tileid)"
-                        />
-                        <Button
-                            class="report-folio-delete"
-                            variant="link"
-                            size="small"
-                            :label="$gettext('Delete')"
-                            :aria-label="
-                                $gettext(
-                                    'Delete %{entry}',
-                                    { entry: tileLabel(singleTile) },
-                                    true,
-                                )
-                            "
-                            :disabled="reportData.changeSet.isBusy.value"
-                            @click="deleteTile(singleTile.tileid)"
-                        />
-                    </template>
-                    <template
-                        v-else-if="
-                            singleTile !== null &&
-                            isMarkedForDeletion(singleTile)
-                        "
-                    >
-                        <Tag
-                            severity="danger"
-                            :value="$gettext('Deleted')"
-                        />
-                        <Button
-                            icon="pi pi-undo"
-                            variant="link"
-                            size="small"
-                            :label="$gettext('Undo delete')"
-                            :aria-label="
-                                $gettext(
-                                    'Undo deleting %{entry}',
-                                    { entry: tileLabel(singleTile) },
-                                    true,
-                                )
-                            "
-                            :disabled="reportData.changeSet.isBusy.value"
-                            @click="undoDelete(singleTile.tileid)"
-                        />
-                    </template>
+                    <FolioEntryActions
+                        v-if="singleTile !== null"
+                        :entry-label="tileLabel(singleTile)"
+                        :is-editable="isEditableTile(singleTile)"
+                        :is-deleted="isMarkedForDeletion(singleTile)"
+                        :is-busy="reportData.changeSet.isBusy.value"
+                        @edit="editTile(singleTile.tileid!)"
+                        @delete="deleteTile(singleTile.tileid!)"
+                        @undo="undoDelete(singleTile.tileid!)"
+                    />
                 </div>
             </div>
             <div
@@ -277,107 +205,14 @@ function toggleOpen(): void {
                         @click="addTile"
                     />
                 </div>
-                <div
-                    v-for="(tile, tileIndex) in tiles"
-                    :key="tile.tileid ?? tileIndex"
-                    :class="[
-                        tileClass,
-                        { 'report-folio-tile-deleted': isPendingDelete(tile) },
-                    ]"
+                <FolioCards
+                    :component="component"
+                    :parent-tile="parentTile"
+                    :tiles="tiles"
                 >
-                    <div class="report-folio-fields">
-                        <div
-                            v-for="widget in visibleWidgets"
-                            :key="widget.id"
-                            class="report-folio-field"
-                        >
-                            <span class="report-folio-field-label">
-                                {{ widget.label }}
-                            </span>
-                            <div
-                                v-if="hasValue(tile, widget.node.alias)"
-                                class="report-folio-field-value"
-                            >
-                                <NodeValue
-                                    :node-data="
-                                        aliasedNodeDataOf(
-                                            tile,
-                                            widget.node.alias,
-                                        )!
-                                    "
-                                    :widget="widget"
-                                />
-                            </div>
-                            <span
-                                v-else
-                                class="report-folio-empty-message"
-                            >
-                                {{ $gettext("No value recorded.") }}
-                            </span>
-                        </div>
-                    </div>
-                    <div
-                        v-if="!isSingleTileCard && isEditableTile(tile)"
-                        class="report-folio-tile-actions"
-                    >
-                        <Button
-                            variant="link"
-                            size="small"
-                            :label="$gettext('Edit')"
-                            :aria-label="
-                                $gettext(
-                                    'Edit %{entry}',
-                                    { entry: tileLabel(tile) },
-                                    true,
-                                )
-                            "
-                            @click="editTile(tile.tileid)"
-                        />
-                        <Button
-                            class="report-folio-delete"
-                            variant="link"
-                            size="small"
-                            :label="$gettext('Delete')"
-                            :aria-label="
-                                $gettext(
-                                    'Delete %{entry}',
-                                    { entry: tileLabel(tile) },
-                                    true,
-                                )
-                            "
-                            :disabled="reportData.changeSet.isBusy.value"
-                            @click="deleteTile(tile.tileid)"
-                        />
-                    </div>
-                    <div
-                        v-else-if="
-                            !isSingleTileCard && isMarkedForDeletion(tile)
-                        "
-                        class="report-folio-tile-actions"
-                    >
-                        <Tag
-                            severity="danger"
-                            :value="$gettext('Deleted')"
-                        />
-                        <Button
-                            icon="pi pi-undo"
-                            variant="link"
-                            size="small"
-                            :label="$gettext('Undo delete')"
-                            :aria-label="
-                                $gettext(
-                                    'Undo deleting %{entry}',
-                                    { entry: tileLabel(tile) },
-                                    true,
-                                )
-                            "
-                            :disabled="reportData.changeSet.isBusy.value"
-                            @click="undoDelete(tile.tileid)"
-                        />
-                    </div>
-                    <div
+                    <template
                         v-if="childFolioNodes.length > 0"
-                        class="report-folio-children"
+                        #children="{ tile }"
                     >
                         <ReportFolio
                             v-for="childFolioNode in childFolioNodes"
@@ -385,8 +220,8 @@ function toggleOpen(): void {
                             :component="childFolioNode"
                             :parent-tile="tile"
                         />
-                    </div>
-                </div>
+                    </template>
+                </FolioCards>
             </div>
         </div>
     </div>
@@ -459,8 +294,7 @@ function toggleOpen(): void {
     gap: 0.4rem;
 }
 
-.report-folio-header-actions > .p-button,
-.report-folio-tile-actions > .p-button {
+.report-folio-header-actions > .p-button {
     --p-button-label-font-weight: 400;
     padding: 0;
     border: none;
@@ -468,8 +302,7 @@ function toggleOpen(): void {
     line-height: inherit;
 }
 
-.report-folio-header-actions > .p-button :deep(.p-button-label),
-.report-folio-tile-actions > .p-button :deep(.p-button-label) {
+.report-folio-header-actions > .p-button :deep(.p-button-label) {
     text-decoration: underline;
     text-underline-offset: 0.2rem;
 }
@@ -499,81 +332,5 @@ function toggleOpen(): void {
     color: var(--p-text-muted-color);
     font-style: italic;
     opacity: 0.75;
-}
-
-.report-folio-tile,
-.report-folio-entry {
-    display: flex;
-    flex-direction: column;
-    padding-block-end: 1.5rem;
-}
-
-.report-folio-entry {
-    gap: 0.1rem;
-}
-
-.report-folio-tile {
-    padding-block: 0.2rem 0.5rem;
-    padding-inline: 1.2rem;
-    border-inline-start: 0.3rem solid var(--p-primary-color);
-    background: var(--p-content-background);
-}
-
-.report-folio-entry + .report-folio-entry {
-    padding-block-start: 1.2rem;
-    border-block-start: 0.1rem solid var(--p-content-border-color);
-}
-
-.report-folio-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-}
-
-.report-folio-field {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.8rem;
-}
-
-.report-folio-field-label {
-    color: var(--p-text-muted-color);
-}
-
-.report-folio-field-value {
-    color: var(--p-text-color);
-    font-weight: 500;
-}
-
-.report-folio-field-value :deep(p) {
-    margin: 0;
-}
-
-.report-folio-tile-deleted > .report-folio-fields {
-    opacity: 0.6;
-    text-decoration: line-through;
-}
-
-.report-folio-tile-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-block-start: 0.4rem;
-    padding-block-end: 1.5rem;
-}
-
-.report-folio-delete,
-.report-folio-delete:not(:disabled):hover,
-.report-folio-delete:not(:disabled):active {
-    color: var(--resource-report-deleted-color);
-}
-
-.report-folio-children {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    padding-block-start: 0.8rem;
-    border-block-start: 0.1rem solid var(--p-content-border-color);
 }
 </style>
