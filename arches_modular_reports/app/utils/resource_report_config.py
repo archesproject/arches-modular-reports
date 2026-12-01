@@ -459,11 +459,9 @@ def validate_folio_display_options(entry, report_graph):
     nodegroup_id = report_graph.nodes_by_alias[entry["nodegroup_alias"]].nodegroup_id
     for key in field_keys:
         node_alias = entry[key]
-        node = (
-            report_graph.nodes_by_alias.get(node_alias)
-            if isinstance(node_alias, str)
-            else None
-        )
+        node = None
+        if isinstance(node_alias, str):
+            node = report_graph.nodes_by_alias.get(node_alias)
         if (
             node is None
             or node.datatype == "semantic"
@@ -481,11 +479,7 @@ def validate_folio_display_options(entry, report_graph):
 
 def validate_folio_page_size(entry, report_graph):
     page_size = entry["page_size"]
-    if (
-        isinstance(page_size, bool)
-        or not isinstance(page_size, int)
-        or page_size < 1
-    ):
+    if isinstance(page_size, bool) or not isinstance(page_size, int) or page_size < 1:
         raise ValidationError(f"page_size is not a positive whole number: {page_size}")
     require_keys(entry, ["nodegroup_alias"], "A folio with a page_size")
     nodegroup = report_graph.nodes_by_alias[entry["nodegroup_alias"]].nodegroup

@@ -26,10 +26,6 @@ const {
     tiles: AliasedTileData[];
 }>();
 
-defineSlots<{
-    children?: (props: { tile: AliasedTileData }) => unknown;
-}>();
-
 const { $gettext } = useGettext();
 const {
     reportData,
@@ -182,11 +178,11 @@ function hasBadge(tile: AliasedTileData): boolean {
             class="report-folio-tile-actions"
             :entry-label="tileLabel(tile)"
             :is-editable="isEditableTile(tile)"
-            :is-deleted="isMarkedForDeletion(tile)"
+            :is-marked-for-deletion="isMarkedForDeletion(tile)"
             :is-busy="reportData.changeSet.isBusy.value"
             @edit="editTile(tile.tileid!)"
             @delete="deleteTile(tile.tileid!)"
-            @undo="undoDelete(tile.tileid!)"
+            @undo-delete="undoDelete(tile.tileid!)"
         />
         <div
             v-if="$slots.children"
@@ -227,7 +223,7 @@ function hasBadge(tile: AliasedTileData): boolean {
 .report-folio-fields {
     display: flex;
     flex-direction: column;
-    gap: var(--resource-report-folio-field-gap, 0.3rem);
+    gap: 0.3rem;
 }
 
 .report-folio-field {
@@ -253,7 +249,6 @@ function hasBadge(tile: AliasedTileData): boolean {
     border-inline-start: 0.1rem solid var(--p-content-border-color);
 }
 
-/* A single-line entry keeps a value's translations on its line too. */
 .report-folio-chip :deep(.node-value-languages) {
     flex-direction: row;
     flex-wrap: wrap;
@@ -284,7 +279,6 @@ function hasBadge(tile: AliasedTileData): boolean {
     opacity: 0.75;
 }
 
-/* Matches LanguageName, which marks text in another language the same way. */
 .report-folio-badge {
     flex-shrink: 0;
     padding-block: 0.1rem;
@@ -315,7 +309,7 @@ function hasBadge(tile: AliasedTileData): boolean {
 
 .report-folio-tile-actions {
     margin-block-start: 0.4rem;
-    padding-block-end: 1.0rem;
+    padding-block-end: 1rem;
 }
 
 .report-folio-children {

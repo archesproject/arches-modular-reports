@@ -55,6 +55,8 @@ const {
 );
 
 const isOpen = ref(tiles.value.length > 0);
+const filterInput = useTemplateRef<ComponentPublicInstance>("filterInput");
+const pagerStatus = useTemplateRef<HTMLElement>("pagerStatus");
 
 const childFolioNodes = computed(() =>
     childNodegroupAliases(
@@ -70,7 +72,6 @@ const isSingleTileCard = computed(
     () => nodegroupWidgetConfig.value.cardinality !== "n",
 );
 
-// Only top-level cards with several entries page and filter, as in the mockup.
 const isPaged = computed(() => !isNested.value && !isSingleTileCard.value);
 
 const {
@@ -95,10 +96,17 @@ const {
         tileSearchText(tile, reportData.value.nodeTextContext),
 });
 
-const filterInput = useTemplateRef<ComponentPublicInstance>("filterInput");
-const pagerStatus = useTemplateRef<HTMLElement>("pagerStatus");
-
 const isFiltering = computed(() => isFilterable.value && query.value !== "");
+
+const hasNoMatches = computed(
+    () => isFiltering.value && matchCount.value === 0,
+);
+
+const isPagerVisible = computed(() => hasPages.value || isFiltering.value);
+
+const isHeaderActionsEndAligned = computed(
+    () => !isNested.value && !isFilterable.value,
+);
 
 const filterStatus = computed(() => {
     if (!isFiltering.value) {
@@ -165,8 +173,6 @@ function clearFilterFromButton(): void {
     (filterInput.value?.$el as HTMLInputElement | undefined)?.focus();
 }
 
-// The button goes away with the last page, so focus moves to the count,
-// which stays shown once a card has more than a page of entries.
 async function loadMoreEntries(): Promise<void> {
     loadMore();
     if (!hasMore.value) {
@@ -238,6 +244,7 @@ async function loadMoreEntries(): Promise<void> {
                     <InputText
                         ref="filterInput"
                         v-model="filterText"
+                        class="report-folio-filter-input"
                         size="small"
                         :placeholder="$gettext('Filter…')"
                         :aria-label="
@@ -258,7 +265,7 @@ async function loadMoreEntries(): Promise<void> {
                     class="report-folio-header-actions"
                     :class="{
                         'report-folio-header-actions-end':
-                            !isNested && !isFilterable,
+                            isHeaderActionsEndAligned,
                     }"
                 >
                     <Button
@@ -273,11 +280,13 @@ async function loadMoreEntries(): Promise<void> {
                         v-if="singleTile !== null"
                         :entry-label="tileLabel(singleTile)"
                         :is-editable="isEditableTile(singleTile)"
-                        :is-deleted="isMarkedForDeletion(singleTile)"
+                        :is-marked-for-deletion="
+                            isMarkedForDeletion(singleTile)
+                        "
                         :is-busy="reportData.changeSet.isBusy.value"
                         @edit="editTile(singleTile.tileid!)"
                         @delete="deleteTile(singleTile.tileid!)"
-                        @undo="undoDelete(singleTile.tileid!)"
+                        @undo-delete="undoDelete(singleTile.tileid!)"
                     />
                 </div>
             </div>
@@ -303,7 +312,7 @@ async function loadMoreEntries(): Promise<void> {
                     />
                 </div>
                 <p
-                    v-if="isFiltering && matchCount === 0"
+                    v-if="hasNoMatches"
                     class="report-folio-empty-message"
                 >
                     {{
@@ -328,11 +337,12 @@ async function loadMoreEntries(): Promise<void> {
                     </template>
                 </FolioCards>
                 <div
-                    v-if="hasPages || isFiltering"
+                    v-if="isPagerVisible"
                     class="report-folio-pager"
                 >
                     <span
                         ref="pagerStatus"
+                        class="report-folio-pager-status"
                         tabindex="-1"
                     >
                         {{ pagerLabel }}
@@ -466,7 +476,7 @@ async function loadMoreEntries(): Promise<void> {
     margin-inline-start: auto;
 }
 
-.report-folio-filter :deep(.p-inputtext) {
+.report-folio-filter-input {
     inline-size: 100%;
     border-radius: 0.2rem;
 }
@@ -501,7 +511,7 @@ async function loadMoreEntries(): Promise<void> {
     border-radius: 0.2rem;
 }
 
-.report-folio-pager > span:focus-visible {
+.report-folio-pager-status:focus-visible {
     outline: 0.2rem solid var(--p-primary-color);
     outline-offset: 0.2rem;
 }

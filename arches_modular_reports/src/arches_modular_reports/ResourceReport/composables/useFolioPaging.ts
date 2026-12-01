@@ -5,8 +5,8 @@ import { useFilterQuery } from "@/arches_modular_reports/ResourceReport/composab
 import type { ComputedRef, Ref } from "vue";
 import type { AliasedTileData } from "@/arches_vue_components/types.ts";
 
-export const DEFAULT_PAGE_SIZE = 10;
-export const FILTER_MIN_ENTRIES = 5;
+const DEFAULT_PAGE_SIZE = 10;
+const FILTER_MIN_ENTRIES = 5;
 
 export interface FolioPagingOptions {
     tiles: () => AliasedTileData[];
@@ -29,10 +29,6 @@ export interface FolioPaging {
     clearFilter: () => void;
 }
 
-// Entries with pending changes stay listed and shown whatever the filter or
-// page, so an entry being added, edited or deleted never disappears.
-// Browsing and filtering keep separate counts: each new filter starts at the
-// first page, and clearing it returns to the entries loaded before.
 export function useFolioPaging(options: FolioPagingOptions): FolioPaging {
     const { filterText, query } = useFilterQuery();
 
@@ -94,11 +90,6 @@ export function useFolioPaging(options: FolioPagingOptions): FolioPaging {
     );
 
     watch(appliedQuery, () => {
-        filteringCount.value = pageSize.value;
-    });
-
-    watch(pageSize, () => {
-        browsingCount.value = pageSize.value;
         filteringCount.value = pageSize.value;
     });
 

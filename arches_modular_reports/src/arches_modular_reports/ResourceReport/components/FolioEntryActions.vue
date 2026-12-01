@@ -1,28 +1,35 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useGettext } from "vue3-gettext";
 
 import Button from "openvue/button";
 import Tag from "openvue/tag";
 
-const { entryLabel, isEditable, isDeleted, isBusy } = defineProps<{
+const EDIT = "edit" as const;
+const DELETE = "delete" as const;
+const UNDO_DELETE = "undo-delete" as const;
+
+const { entryLabel, isEditable, isMarkedForDeletion, isBusy } = defineProps<{
     entryLabel: string;
     isEditable: boolean;
-    isDeleted: boolean;
+    isMarkedForDeletion: boolean;
     isBusy: boolean;
 }>();
 
 const emit = defineEmits<{
-    edit: [];
-    delete: [];
-    undo: [];
+    (event: typeof EDIT): void;
+    (event: typeof DELETE): void;
+    (event: typeof UNDO_DELETE): void;
 }>();
 
 const { $gettext } = useGettext();
+
+const hasActions = computed(() => isEditable || isMarkedForDeletion);
 </script>
 
 <template>
     <div
-        v-if="isEditable || isDeleted"
+        v-if="hasActions"
         class="folio-entry-actions"
     >
         <template v-if="isEditable">
@@ -33,7 +40,7 @@ const { $gettext } = useGettext();
                 :aria-label="
                     $gettext('Edit %{entry}', { entry: entryLabel }, true)
                 "
-                @click="emit('edit')"
+                @click="emit(EDIT)"
             />
             <Button
                 class="folio-entry-delete"
@@ -44,7 +51,7 @@ const { $gettext } = useGettext();
                     $gettext('Delete %{entry}', { entry: entryLabel }, true)
                 "
                 :disabled="isBusy"
-                @click="emit('delete')"
+                @click="emit(DELETE)"
             />
         </template>
         <template v-else>
@@ -65,7 +72,7 @@ const { $gettext } = useGettext();
                     )
                 "
                 :disabled="isBusy"
-                @click="emit('undo')"
+                @click="emit(UNDO_DELETE)"
             />
         </template>
     </div>
