@@ -21,14 +21,12 @@ COMPONENT_NODE_KEYS = {"component", "config"}
 REPORT_FOLIO_COMPONENT = f"{REPORT_COMPONENTS_PATH}/ReportFolio"
 REPORT_FOLIO_KEYS = {
     "nodegroup_alias",
-    "display_mode",
     "primary_node",
     "badge_node",
     "single_line",
     "hide_field_labels",
     "page_size",
 }
-FOLIO_DISPLAY_MODES = {"cards"}
 FOLIO_FIELD_KEYS = ["primary_node", "badge_node"]
 FOLIO_SWITCH_KEYS = ["single_line", "hide_field_labels"]
 
@@ -441,12 +439,6 @@ def validate_report_folio_keys(component_node):
 
 
 def validate_folio_display_options(entry, report_graph):
-    display_mode = entry.get("display_mode")
-    if display_mode is not None and display_mode not in FOLIO_DISPLAY_MODES:
-        raise ValidationError(
-            f"Unknown display_mode: {display_mode} "
-            f"(allowed: {', '.join(sorted(FOLIO_DISPLAY_MODES))})"
-        )
     for key in FOLIO_SWITCH_KEYS:
         if key in entry and not isinstance(entry[key], bool):
             raise ValidationError(f"{key} is not true or false: {entry[key]}")

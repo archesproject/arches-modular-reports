@@ -69,7 +69,6 @@ export interface FolioConfig {
 }
 
 export interface ReportFolioConfig extends FolioConfig {
-    display_mode?: "cards";
     primary_node?: string;
     badge_node?: string;
     single_line?: boolean;

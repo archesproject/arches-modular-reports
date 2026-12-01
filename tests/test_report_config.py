@@ -393,7 +393,6 @@ class ResourceReportConfigTests(TestCase):
         config = curated_config()
         set_folio_options(
             config,
-            display_mode="cards",
             primary_node="type",
             badge_node="name_content",
             single_line=True,
@@ -403,7 +402,6 @@ class ResourceReportConfigTests(TestCase):
         ReportConfig(graph=self.graph, config=config).full_clean()
 
         for options in (
-            {"display_mode": "table"},
             {"single_line": "yes"},
             {"hide_field_labels": 1},
             {"primary_node": "identifier_content"},
@@ -411,7 +409,7 @@ class ResourceReportConfigTests(TestCase):
             {"badge_node": "missing"},
             {"primary_node": ["type"]},
             {"primary_node": "type", "badge_node": "type"},
-            {"displayMode": "cards"},
+            {"singleLine": True},
             {"page_size": 0},
             {"page_size": "10"},
             {"page_size": True},
