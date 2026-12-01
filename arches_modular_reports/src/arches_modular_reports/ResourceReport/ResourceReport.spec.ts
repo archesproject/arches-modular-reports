@@ -947,4 +947,53 @@ describe("ResourceReport", () => {
             },
         ]);
     });
+
+    it("pages a folio's entries and offers a filter from five entries", async () => {
+        const nameTile = RESOURCE.aliased_data.names[0];
+        vi.mocked(fetchResource).mockResolvedValue({
+            ...RESOURCE,
+            aliased_data: {
+                names: Array.from({ length: 5 }, (_, index) => ({
+                    ...nameTile,
+                    sortorder: index,
+                    tileid: `name-${index}`,
+                })),
+            },
+        });
+        const attachTo = document.createElement("div");
+        document.body.append(attachTo);
+        const wrapper = mountReport(
+            {
+                components: [
+                    reportNode("ReportFolio", {
+                        nodegroup_alias: "names",
+                        page_size: 3,
+                    }),
+                ],
+            },
+            attachTo,
+        );
+        await flushPromises();
+
+        expect(wrapper.find(".report-folio-filter input").exists()).toBe(true);
+        expect(wrapper.findAll(".report-folio-tile")).toHaveLength(3);
+        expect(wrapper.find(".report-folio-pager").text()).toContain(
+            "Showing %{shown} of %{total}",
+        );
+
+        await buttonWithText(
+            wrapper,
+            ".report-folio-pager",
+            "Load more",
+        ).trigger("click");
+        await flushPromises();
+
+        expect(wrapper.findAll(".report-folio-tile")).toHaveLength(5);
+        expect(wrapper.find(".report-folio-pager button").exists()).toBe(false);
+        expect(document.activeElement).toBe(
+            wrapper.find(".report-folio-pager span").element,
+        );
+        wrapper.unmount();
+        attachTo.remove();
+    });
 });

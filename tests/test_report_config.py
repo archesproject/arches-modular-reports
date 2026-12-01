@@ -386,6 +386,42 @@ class ResourceReportConfigTests(TestCase):
                 with self.assertRaises(ValidationError):
                     ReportConfig(graph=self.graph, config=config).full_clean()
 
+    def test_report_folio_display_options_are_checked(self):
+        def set_folio_options(config, **options):
+            find_components(config, "ReportFolio")[0]["config"].update(options)
+
+        config = curated_config()
+        set_folio_options(
+            config,
+            primary_node="type",
+            badge_node="name_content",
+            single_line=True,
+            hide_field_labels=False,
+            page_size=5,
+        )
+        ReportConfig(graph=self.graph, config=config).full_clean()
+
+        for options in (
+            {"single_line": "yes"},
+            {"hide_field_labels": 1},
+            {"primary_node": "identifier_content"},
+            {"badge_node": "production"},
+            {"badge_node": "missing"},
+            {"primary_node": ["type"]},
+            {"primary_node": "type", "badge_node": "type"},
+            {"singleLine": True},
+            {"page_size": 0},
+            {"page_size": "10"},
+            {"page_size": True},
+            {"page_size": 2.5},
+            {"nodegroup_alias": "description", "page_size": 5},
+        ):
+            with self.subTest(options=options):
+                config = curated_config()
+                set_folio_options(config, **options)
+                with self.assertRaises(ValidationError):
+                    ReportConfig(graph=self.graph, config=config).full_clean()
+
     def test_an_aside_needs_a_numeric_size(self):
         missing_size = curated_config()
         del find_components(missing_size, "SplitPane")[0]["config"]["aside_size"]
