@@ -1,3 +1,4 @@
+import { defineComponent, h, inject } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import OpenVue from "openvue/config";
@@ -268,6 +269,12 @@ const COMPONENTS_PATH = "arches_modular_reports/ResourceReport/components";
 
 const REPORT_COMPONENTS: Record<string, Component> = {
     "DataBrowser/DataBrowser": DataBrowser,
+    InjectProbe: defineComponent({
+        setup() {
+            const resourceInstanceId = inject<string>("resourceInstanceId");
+            return () => h("span", { class: "probe" }, resourceInstanceId);
+        },
+    }),
     EditHistoryPanel,
     EditListTray,
     "EditorPanel/EditorPanel": EditorPanel,
@@ -846,6 +853,15 @@ describe("ResourceReport", () => {
 
         expect(wrapper.find(".resource-report").exists()).toBe(true);
         expect(wrapper.find(".resource-report").text()).toBe("");
+    });
+
+    it("provides the resource id to child sections", async () => {
+        const wrapper = mountReport({
+            components: [reportNode("InjectProbe")],
+        });
+        await flushPromises();
+
+        expect(wrapper.find(".probe").text()).toBe("resource-id");
     });
 
     it("renders a report without tabs", async () => {

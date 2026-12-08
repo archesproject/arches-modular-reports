@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onErrorCaptured, ref } from "vue";
 
 import GenericWidget from "@/arches_vue_components/generics/GenericWidget/GenericWidget.vue";
 import LanguageName from "@/arches_modular_reports/ResourceReport/components/LanguageName.vue";
 
+import { loadComponent } from "@/arches_modular_reports/ModularReport/utils.ts";
 import { VIEW } from "@/arches_vue_components/widgets/constants.ts";
 import { useReportData } from "@/arches_modular_reports/ResourceReport/composables/useReportData.ts";
 import {
@@ -34,6 +35,18 @@ const texts = computed(() =>
     ),
 );
 
+const componentPath = computed(
+    () =>
+        reportData.value.context.node_value_components?.[widget.node.datatype],
+);
+
+// A registered component that fails to load falls back to the default widget.
+const componentFailed = ref(false);
+onErrorCaptured(() => {
+    componentFailed.value = true;
+    return false;
+});
+
 const isMultilingual = computed(() =>
     hasOtherLanguages(texts.value, activeLanguage.value),
 );
@@ -57,8 +70,13 @@ function nodeDataIn(text: LocalizedText): AliasedNodeData {
 </script>
 
 <template>
+    <component
+        :is="loadComponent(componentPath)"
+        v-if="componentPath && !componentFailed"
+        :value="nodeData"
+    />
     <div
-        v-if="isMultilingual"
+        v-else-if="isMultilingual"
         class="node-value-languages"
     >
         <div
