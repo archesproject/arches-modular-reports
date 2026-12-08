@@ -63,6 +63,7 @@ from arches_modular_reports.app.utils.nodegroup_tile_data_utils import (
 from arches_modular_reports.app.utils.update_report_configuration_for_nodegroup_permissions import (
     update_report_configuration_for_nodegroup_permissions,
 )
+from arches_modular_reports import node_value_component_registry
 from arches_modular_reports.models import ReportConfig
 
 
@@ -196,6 +197,7 @@ class ReportContextView(APIBase):
                 ),
                 "languages": language_names_by_code(),
                 "latest_edit": latest_readable_edit,
+                "node_value_components": node_value_component_registry.get_all(),
                 "permissions": {
                     "can_edit": user_can_edit,
                     "can_delete": user_can_delete_resource(

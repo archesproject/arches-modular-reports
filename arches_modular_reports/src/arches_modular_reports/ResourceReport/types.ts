@@ -145,6 +145,7 @@ export interface ReportContext {
     language_dir: "ltr" | "rtl";
     languages: Record<string, string>;
     latest_edit: LatestEdit | null;
+    node_value_components: Record<string, string>;
     permissions: ReportPermissions;
 }
 

@@ -166,6 +166,8 @@ const reportData = computed<ReportData | null>(() => {
 });
 
 provide(REPORT_DATA_KEY, reportData);
+// Plain string key so external section components can inject it.
+provide("resourceInstanceId", resourceInstanceId);
 
 watch(canEdit, (isEditable) => {
     if (!isEditable) {

@@ -437,6 +437,7 @@ class ResourceReportEndpointTests(TestCase):
             context_response.json()["graph"]["graphid"], str(self.graph.pk)
         )
         self.assertIsNone(context_response.json()["latest_edit"])
+        self.assertEqual(context_response.json()["node_value_components"], {})
 
         history_response = self.client.get(
             reverse("api_edit_history", args=[self.resource.pk])

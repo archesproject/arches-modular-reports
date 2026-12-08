@@ -230,6 +230,18 @@ A tab or drawer panel with `"requires_edit": true` is hidden from people who can
 
 Any other path is loaded the same way, e.g. `my_app/Report/CustomPanel`. A component receives one prop, `component` (its own `{component, config}`), and reads the resource, permissions and editing state with `useReportData()` from `arches_modular_reports/ResourceReport/composables/useReportData.ts`.
 
+### Node value components
+
+An app can render every node of a datatype with its own component. Call `register()` from its `AppConfig.ready()`:
+
+```python
+from arches_modular_reports.node_value_component_registry import register
+
+register("my-datatype", "my_app/reports/MyNodeValue")
+```
+
+The path is under `@/`, without `.vue`. The component receives one prop, `value` (the node's `AliasedNodeData`: `display_value`, `node_value`, `details`). If it fails to load, the report falls back to the default widget. Any section component can read the current resource id with `inject("resourceInstanceId")`. The registered paths are sent to the frontend as `node_value_components` in the report context response.
+
 ---
 
 ## Regenerating the default report configuration
