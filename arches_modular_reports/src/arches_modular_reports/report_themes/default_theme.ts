@@ -131,6 +131,9 @@ const ModularReportPreset = definePreset(Aura, {
     components: {
         button: {
             root: {
+                // Same radius as the report's own buttons, so buttons from core
+                // widgets (EDTF Formatting, Browse List and their drawers) match.
+                borderRadius: "0.2rem",
                 paddingX: "1.2rem",
                 paddingY: "0.8rem",
                 sm: {
