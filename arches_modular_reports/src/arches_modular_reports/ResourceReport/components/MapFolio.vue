@@ -443,6 +443,7 @@ function showNextTile(): void {
 .map-folio-empty-message {
     color: var(--p-text-muted-color);
     font-style: italic;
+    font-size: 1.3rem;
 }
 
 .map-folio-card {
