@@ -1,0 +1,562 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:105
+msgid "(empty)"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:222
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:261
+msgid "%{label}:"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:310
+msgid "%{position} of %{count}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:477
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:247
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:177
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:146
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:162
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:192
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:272
+msgid "Add"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:288
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:327
+msgid "Add %{cardName}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:249
+msgid "Add %{name}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:479
+msgid "Add to %{card}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:256
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:244
+msgid "Added"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:298
+msgid "Additional Data"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:239
+msgid "After"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:465
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:76
+msgid "All conflicts are resolved. Apply all edits to save your changes."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:277
+msgid "An error occurred while fetching data."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:551
+msgid "Apply all edits"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:200
+msgid "Before"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:67
+msgid "Cancel"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:545
+msgid "Cancel all edits"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportDrawer.vue:123
+msgid "Close"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:159
+msgid "Close editor"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:518
+msgid "Conflict"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:128
+msgid "Copy created."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:113
+msgid "Copy Resource"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:89
+msgid "create"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:118
+msgid "Create Copy"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportHeader.vue:38
+msgid "CSV"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:145
+msgid "Current status:"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:95
+msgid "delete"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:455
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolioTileActions.vue:67
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:183
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:138
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:143
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:245
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:216
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:341
+msgid "Delete"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolioTileActions.vue:69
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:140
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:247
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:218
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:343
+msgid "Delete %{entry}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:164
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:66
+msgid "Delete Resource"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:64
+msgid "Delete this resource?"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:262
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:250
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:155
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:263
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:236
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:361
+msgid "Deleted"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:58
+msgid "Deleting this resource cannot be undone, and your pending edits will be discarded."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:156
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:56
+msgid "Deleting this resource cannot be undone."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:133
+msgid "Discard"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:306
+msgid "Discard all"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:302
+msgid "Discard all changes?"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:383
+msgid "Discard all conflicting"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:532
+msgid "Discard change"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:142
+msgid "Discard my change to %{nodegroup}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:447
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolioTileActions.vue:50
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:124
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:231
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:202
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:327
+msgid "Edit"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolioTileActions.vue:52
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:126
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:233
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:204
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:329
+msgid "Edit %{entry}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:334
+msgid "Edit List"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:259
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:247
+msgid "Edited"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:66
+msgid "Editor"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:58
+msgid "Editor · %{location}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:303
+msgid "Every pending change will be discarded. This cannot be undone."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportHeader.vue:187
+msgid "Export"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportHeader.vue:109
+msgid "Export as %{exportFormat}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/DataBrowser.vue:63
+msgid "Filter branches, groups, fields…"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:131
+msgid "Filter by card or user…"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/RelatedResourcesPanel.vue:116
+msgid "Filter by model, name, or relationship…"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/DataBrowser.vue:64
+msgid "Filter the data"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:132
+msgid "Filter the edit history"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/RelatedResourcesPanel.vue:118
+msgid "Filter the related resources"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:236
+msgid "It can only be discarded. If you restore the deleted entry from this list, it becomes savable again."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportHeader.vue:37
+msgid "JSON"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportHeader.vue:36
+msgid "JSON-LD"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:376
+msgid "Keep all mine"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:307
+msgid "Keep editing"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:132
+msgid "Keep mine"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:172
+msgid "Keep my value for %{fields} and overwrite theirs"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/KeyDataSummary.vue:39
+msgid "Key Data Summary"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:283
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ImagesPanel.vue:142
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/RelatedResourcesPanel.vue:193
+msgid "Load more"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:603
+msgid "Move %{entry} down"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:578
+msgid "Move %{entry} up"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportHeader.vue:50
+msgid "New %{graphName}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:247
+msgid "New entry"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:320
+msgid "Next entry"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:91
+msgid "No %{name} have been recorded for this entry."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:93
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:85
+msgid "No %{name} have been recorded."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:295
+msgid "No data found."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:168
+msgid "No data to edit."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/HierarchicalTileViewer.vue:88
+msgid "No further data found"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:154
+msgid "No history entries match \"%{query}\""
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:161
+msgid "No history entries yet."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/KeyDataSummary.vue:45
+msgid "No key data is configured for this report."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:206
+msgid "No prior state — tile was created"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/RelatedResourcesPanel.vue:159
+msgid "No related %{model}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/DataBrowser.vue:73
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/RelatedResourcesPanel.vue:139
+msgid "No results for “%{query}”"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:355
+msgid "No results match your search."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:115
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:220
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:316
+msgid "No value recorded."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/ChildTileNodeValue.vue:31
+msgid "None"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:63
+msgid "Nothing was saved. %{count} of your changes conflicts with newer data."
+msgid_plural "Nothing was saved. %{count} of your changes conflict with newer data."
+msgstr[0] ""
+msgstr[1] ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:135
+msgid "Open Copy"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:304
+msgid "Previous entry"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:181
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:186
+msgid "Print"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:252
+msgid "Reordered"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:221
+msgid "Replace the existing %{nodegroup} with my version"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:220
+msgid "Replace with mine"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:204
+msgid "Restore the deleted %{nodegroup} entry with my changes"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:203
+msgid "Restore with my changes"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:73
+msgid "Review each one below, then apply your edits again."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:342
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/DataSection.vue:343
+msgid "Search"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:541
+msgid "Show details for %{entry}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolio.vue:423
+msgid "Show entries for %{card}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:215
+msgid "Someone else already added %{nodegroup}."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:166
+msgid "Someone else changed %{fields} in %{nodegroup} after you started editing."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:231
+msgid "The entry this %{nodegroup} belonged to was deleted by someone else."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:417
+msgid "Their value:"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:197
+msgid "This %{nodegroup} entry was deleted by someone else."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:110
+msgid "This entry and all its related child data will be removed when you Apply all edits."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:114
+msgid "This entry will be removed when you Apply all edits."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:87
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:127
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:147
+msgid "This folio is missing a nodegroup this report can show."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:174
+msgid "This resource can't be deleted in its current lifecycle state."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ImagesPanel.vue:99
+msgid "This resource does not have any associated images."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:245
+msgid "Tile was deleted"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/ResourceReport.vue:204
+msgid "Unable to add an entry: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:477
+msgid "Unable to apply your edits: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportHeader.vue:216
+msgid "Unable to change the lifecycle state: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ManagePanel.vue:101
+msgid "Unable to complete this action: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/components/HierarchicalTileViewer.vue:70
+msgid "Unable to fetch resource"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ImagesPanel.vue:87
+msgid "Unable to load images: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/RelatedResourcesPanel.vue:127
+msgid "Unable to load related resources: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:141
+msgid "Unable to load the edit history: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ModularReport/ModularReport.vue:55
+msgid "Unable to load the report: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/ResourceReport.vue:167
+msgid "Unable to load this report: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/ResourceReport.vue:188
+msgid "Unable to refresh this report: %{message}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolioTileActions.vue:32
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:217
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:161
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:269
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:242
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:367
+msgid "Undo delete"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/DataBrowser/components/DataFolioTileActions.vue:34
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/FieldFolio.vue:163
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/MapFolio.vue:271
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:244
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/ReportFolio.vue:369
+msgid "Undo deleting %{entry}"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditHistoryPanel.vue:92
+msgid "update"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:178
+msgid "Use their value for %{fields} and drop my change to it"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:177
+msgid "Use theirs"
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditorPanel/components/EditorForm.vue:234
+msgid "You can add %{name} related to this entry."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:362
+msgid "Your changes are still in the list. Choose what to do with each conflict, then apply your edits again."
+msgstr ""
+
+#: arches_modular_reports/src/arches_modular_reports/ResourceReport/components/EditListTray.vue:425
+msgid "Your value:"
+msgstr ""
